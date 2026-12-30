@@ -47,7 +47,7 @@
   {"id": "pof8", "label": "[coming soon]", "kind": "episode", "series": "pof", "status": "forthcoming", "x": 850, "y": 280, "blurb": "[coming soon]"},
   {"id": "pof11", "label": "[coming soon]", "kind": "episode", "series": "pof", "status": "forthcoming", "x": 620, "y": 320, "blurb": "[coming soon]"},
   {"id": "pof12", "label": "[coming soon]", "kind": "episode", "series": "pof", "status": "forthcoming", "x": 1040, "y": 590, "blurb": "[coming soon]"},
-  {"id": "goe", "label": "Ghosts of Empire", "kind": "series", "series": "goe", "status": "progress", "x": 420, "y": 760, "sub": "Four essays so far", "where": "Essays · audio essay podcast on Spotify", "blurb": "What do people who were never allowed to heal go on to do to others? A series on the violence empires leave behind, and where it was learned.", "read": [["See the whole series", "https://www.yourlocalanthropologist.com/politics-of-hope/"]]},
+  {"id": "goe", "label": "Ghosts of Empire", "kind": "series", "series": "goe", "status": "progress", "x": 420, "y": 760, "sub": "Four essays so far", "where": "Essays · audio essay podcast on Spotify", "blurb": "What do people who were never allowed to heal go on to do to others? A series on the violence empires leave behind, and where it was learned.", "read": [["See the whole series", "https://www.yourlocalanthropologist.com/ghosts-of-empire/"]]},
   {"id": "goe1", "label": "#1 Seeds of violence", "kind": "episode", "series": "goe", "status": "published", "x": 245, "y": 720, "blurb": "How does anyone heal from a legacy of violence? It starts with Gaza, and a walk through the Jewish Museum in Berlin.", "read": [["Read the essay", "https://www.yourlocalanthropologist.com/politics-of-hope/1-ghosts-of-empire-seeds-of-violence/"]]},
   {"id": "goe2", "label": "#2 Inheriting healing", "kind": "episode", "series": "goe", "status": "published", "x": 340, "y": 795, "blurb": "We carry Gaza in our pockets. How have we been trained not to feel it, and what would we rather pass on?", "read": [["Read the essay", "https://www.yourlocalanthropologist.com/politics-of-hope/2-ghosts-of-empire-inheriting-healing/"]]},
   {"id": "goeF1", "label": "#3 Narratives on the frontier", "kind": "episode", "series": "goe", "status": "published", "x": 285, "y": 855, "blurb": "i grew up watching those girls run down the hill in Little House on the Prairie. It never occurred to me to ask whose hill it was.", "read": [["Read the essay", "https://www.yourlocalanthropologist.com/politics-of-hope/3-ghosts-of-empire-narratives-on-the-frontier/"]]},
@@ -57,7 +57,7 @@
   {"id": "bureau", "label": "Paper Weapons", "kind": "origin", "series": "solo", "status": "published", "x": 290, "y": 545, "sub": "Video essay · Full film and seven parts", "where": "YouTube", "blurb": "A video essay built on Graeber's The Utopia of Rules. Paperwork as the quiet edge of force, writing cultures and colonialism, and LLMs as the bridge between the form and the drone.", "read": [["Watch the playlist", "https://www.youtube.com/playlist?list=PLEqGNkHn1BQM"]]},
   {"id": "kings", "label": "Play Kings", "kind": "origin", "series": "solo", "status": "published", "x": 200, "y": 490, "sub": "Video series · Six parts", "where": "YouTube", "blurb": "What does a man reach for when the ordinary forms of power stop working for him? Six parts, from kings to bureaucrats to tech prophets, based on David Graeber's work.", "read": [["Watch the playlist", "https://www.youtube.com/playlist?list=PLRXtt0CQ8xcc"]]},
   {"id": "luigi", "label": "Bureaucracy as violence", "kind": "origin", "series": "solo", "status": "published", "x": 120, "y": 660, "sub": "Luigi Mangione & UnitedHealthcare", "where": "TikTok", "blurb": "Insurance denial as bureaucratic violence: the form that decides who gets care, and why a single act of violence got so much more attention than the millions of quiet ones."},
-  {"id": "contact", "label": "Human contact as a luxury", "kind": "origin", "series": "solo", "status": "published", "x": 820, "y": 650, "sub": "Video essays from the web", "blurb": "My reading of the New York Times piece on human contact becoming something the rich pay for while everyone else gets a screen. Who gets a person, and who gets the app."},
+  {"id": "contact", "label": "Human contact as a luxury", "kind": "origin", "series": "solo", "status": "published", "x": 820, "y": 650, "sub": "Reading other people's work", "blurb": "My reading of the New York Times piece on human contact becoming something the rich pay for while everyone else gets a screen. Who gets a person, and who gets the app."},
   {"id": "solo_soon", "label": "[coming soon]", "kind": "origin", "series": "solo", "status": "forthcoming", "x": 925, "y": 430, "blurb": "[coming soon]"},
   {"id": "fanon_q", "label": "How do we get past violence?", "kind": "concept", "series": "idea", "status": "idea", "x": 300, "y": 630, "sub": "An open question", "blurb": "I haven't answered this yet. Fanon argues that violence against the oppressor can restore dignity and nationhood, and he also documents everything it costs. What would it mean to get past violence without pretending it isn't there?"},
   {"id": "calli", "label": "Calligraphy · Cyramatique", "kind": "practice", "series": "make", "status": "published", "x": 1010, "y": 780, "sub": "Nihon Shuji · Semi-dan", "blurb": "Handwriting as bodied knowledge: the hand has to learn to move. Japanese calligraphy through the Nihon Shuji Federation."},
@@ -128,7 +128,7 @@
   {"id": "weber", "label": "Max Weber", "kind": "thinker", "series": "thinker", "status": "idea", "x": 640, "y": 75, "blurb": "The Protestant Ethic: how religious anxiety became work discipline."},
   {"id": "polanyi", "label": "Michael Polanyi", "kind": "thinker", "series": "thinker", "status": "idea", "x": 1270, "y": 655, "blurb": "The Tacit Dimension: we know more than we can tell."},
   {"id": "gilmore", "label": "David Gilmore", "kind": "thinker", "series": "thinker", "status": "idea", "x": 520, "y": 740, "blurb": "Manhood in the Making: manhood as a prize that has to be won again and again, and the societies, like Tahiti, where it doesn't."},
-  {"id": "vibe", "label": "Who cleans up after the vibe-coding party?", "kind": "origin", "series": "solo", "status": "published", "x": 760, "y": 720, "sub": "Video essays from the web", "where": "YouTube", "blurb": "My reading of the Financial Times piece on who cleans up after the vibe-coding party, with Mierle Laderman Ukeles's Manifesto for Maintenance Art and Virginia Woolf's A Room of One's Own. Someone prompts an idea into an AI and gets called a builder. Someone else has to make it work. We learn at home that maintenance doesn't count, and the workplace, and now AI, carry the lesson on."}
+  {"id": "vibe", "label": "Who cleans up after the vibe-coding party?", "kind": "origin", "series": "solo", "status": "published", "x": 760, "y": 720, "sub": "Reading other people's work", "where": "YouTube", "blurb": "My reading of the Financial Times piece on who cleans up after the vibe-coding party, with Mierle Laderman Ukeles's Manifesto for Maintenance Art and Virginia Woolf's A Room of One's Own. Someone prompts an idea into an AI and gets called a builder. Someone else has to make it work. We learn at home that maintenance doesn't count, and the workplace, and now AI, carry the lesson on."}
  ],
  "links": [
   ["power", "uop", "A lens on power at work", 1],
@@ -365,7 +365,7 @@
   ["lazzarato", "uop6", ""],
   ["vibe", "c_ai", "Someone else cleans up the mess"],
   ["vibe", "federici", "The housework nobody counts"],
-  ["vibe", "contact", "Video essays from the web"],
+  ["vibe", "contact", "Reading other people's work"],
   ["kings", "graeber", "Based on Graeber's work"],
   ["kings", "bureau", "From kings to bureaucrats"],
   ["kings", "c_masc", "When ordinary power stops working"]
@@ -501,7 +501,7 @@
   "goe": "Ghosts of Empire",
   "gen": "General - the voice of yourlocalanthropologist",
   "il": "The Island Ledger",
-  "web": "Video essays from the web",
+  "web": "Reading other people's work",
   "bv": "Paper Weapons",
   "pk": "Play Kings"
  },
