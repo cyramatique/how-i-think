@@ -1,4 +1,4 @@
-# How i think
+# Start here (the "Everything's connected" map)
 
 An interactive map of the essays, videos and ideas of [Your Local Anthropologist](https://www.yourlocalanthropologist.com).
 
