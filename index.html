@@ -273,6 +273,7 @@ aside#panel{background:rgba(16,6,50,.94);border-radius:16px;box-shadow:var(--tub
 .pt .opt.on{background:linear-gradient(100deg,#6A1FD0,#D02BA8);color:#fff;box-shadow:0 0 0 1.5px #FFC4EC,0 0 14px rgba(255,79,180,.7)}.pt .opt.on::after{border-top:2px solid var(--pink)}
 .pt .first{border-left:none;border-radius:10px;padding:11px 15px 13px;background:linear-gradient(100deg,#FFDD4A,#FF8A4A 55%,#FF4FB4);color:#1C0640;box-shadow:0 0 16px rgba(255,120,120,.5)}.pt .first:hover{color:#1C0640;background:#fff}.pt .first small{color:#4A1450}
 .pt .lab,.pt .step{color:#7DF0FF}
+#ptAbout{margin-bottom:16px}#ptAbout p{margin:0 0 12px;font-size:16px;line-height:1.6;color:var(--text)}@media (min-width:901px){.pt.wide{grid-template-columns:190px minmax(290px,440px) minmax(0,1fr)}}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (max-width:820px){.overlay .wrap{margin:12px 10px 30px;padding:20px 16px 34px;border-radius:14px}.overlay h2{font-size:44px}aside#panel{margin:8px 12px 12px;border-radius:14px}}
 #mapwrap.onpath #filterBtn,#mapwrap.onpath .zoomctl,#mapwrap.onpath #back,#mapwrap.onpath #maphint{visibility:hidden}
@@ -309,7 +310,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;
         <div class="overlay" id="pathView"><div class="wrap" style="max-width:1100px">
           <h2>Find your path</h2>
           <p class="lede">Start with whatever is already bothering you. Pick a territory, then a question, and follow the path: one short video, a few more, then the essays on my site.</p>
-          <div class="pt"><div class="col"><p class="lab">What's bothering you?</p><div id="ptT" class="col" style="padding:0"></div></div><div class="col"><p class="lab">Narrow it down</p><div id="ptQ" class="col" style="padding:0"></div></div><div><p class="lab">Your path</p><div class="path" id="ptP"></div></div></div>
+          <div class="pt"><div class="col"><p class="lab">What's bothering you?</p><div id="ptT" class="col" style="padding:0"></div></div><div class="col"><div id="ptAbout" hidden></div><p class="lab">Narrow it down</p><div id="ptQ" class="col" style="padding:0"></div></div><div><p class="lab">Your path</p><div class="path" id="ptP"></div></div></div>
           <h3 class="idx-h">Every video so far</h3>
           <p class="idx-lede">Full episodes and short videos on YouTube, grouped by series. A few are still on TikTok only while i move them over.</p>
           <div id="index"></div>
@@ -1018,6 +1019,7 @@ updateCount(); chrome(); setPanel();
 let ptA=0, ptB=0;
 function drawPath(){
   d3.select("#ptT").html(DOORS.map((t,i)=>`<button class="opt t${i===ptA?" on":""}" data-i="${i}">${esc(t.terr)}</button>`).join(""));
+  const about=DOORS[ptA].about||[]; d3.select("#ptAbout").property("hidden",!about.length).html(about.map(x=>`<p>${esc(x)}</p>`).join("")); d3.select(".pt").classed("wide",!!about.length);
   d3.select("#ptQ").html(DOORS[ptA].items.map((c,i)=>`<button class="opt q${i===ptB?" on":""}" data-j="${i}">${esc(c.q)}</button>`).join(""));
   const c=DOORS[ptA].items[ptB];
   d3.select("#ptP").html(`<div><p class="step">1 · Start here</p>${vlink(c.first,"first").replace("Start here · ","").replace(">Start here<","><")}</div>
