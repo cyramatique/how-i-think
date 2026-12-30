@@ -907,10 +907,9 @@ function select(id,stay){
     ${readLinks(n)}
     ${READS[id]?`<h3>Thinkers in this ${n.kind==="series"?"season":"essay"}</h3><p style="font-size:14px;line-height:1.6">${READS[id].map(esc).join(" · ")}</p>`:""}
     ${WATCH[id]?`<h3>Watch</h3><ul class="conn">${WATCH[id].map(k=>`<li>${vlink(k)}${V[k][1]?`<span class="via">${V[k][1]}</span>`:""}</li>`).join("")}</ul>`:""}
-    ${n.kind==="series"&&SEASON_READS[id]?`<h3>Everyone this season draws on</h3><p style="font-size:14px;line-height:1.6;color:var(--text2)">${SEASON_READS[id].map(esc).join(" · ")}</p>`:""}
-    ${n.where?`<h3>Find it</h3><div class="where">${esc(n.where)}</div>`:""}
     ${parts.length?`<h3>In this series</h3><ul class="conn">${parts.map(li).join("")}</ul>`:""}
     ${main.length?`<h3>How it connects</h3><ul class="conn">${main.map(li).join("")}</ul>`:""}
+    ${n.kind==="series"&&SEASON_READS[id]?`<h3>Everyone this season draws on</h3><p style="font-size:14px;line-height:1.6;color:var(--text2)">${SEASON_READS[id].map(esc).join(" · ")}</p>`:""}
   `);
   panel.selectAll("[data-go]").on("click",function(){select(this.dataset.go);});
   d3.select("#pclose").on("click",stepOut);
