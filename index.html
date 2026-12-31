@@ -560,17 +560,17 @@ function raster(l,sc){                                    // each layer is paint
 function scenery(){
   const g=cx.createLinearGradient(0,-H*.06,0,H); [[0,"#2B2690"],[.28,"#3A62D0"],[.55,"#22BEE8"],[.74,"#9FE8EE"],[1,"#D8F6E6"]].forEach(([a,c])=>g.addColorStop(a,c)); cx.fillStyle=g;cx.fillRect(0,0,CW,H);
   const slim=narrow(), sc=slim?Math.max((H+14)/766,(CW+40)/1480):Math.max((CW+56)/1480,(H+14)/780), over=Math.max(0,766*sc-H), low=Math.min(over*.6,84*sc)+4;
-  const sx=clamp((700-cam.x)*cam.k*.05,-20,20)-cam.drift[0]*5, sy=clamp((500-cam.y)*cam.k*.02,-4,4), X0=slim?CW/2-670*sc:(CW-1432*sc)/2-4*sc, Y0=H-766*sc+low;
+  const sx=clamp((700-cam.x)*cam.k*.05,-20,20)-cam.drift[0]*5, sy=clamp((500-cam.y)*cam.k*.02,-4,4), X0=slim?CW/2-670*sc:(CW-1432*sc)/2-4*sc-ins*PANEL*.45+(1-ins)*78*sc, Y0=H-766*sc+low;
   cx.strokeStyle="rgba(255,255,255,.34)";cx.lineWidth=1;cx.beginPath(); for(let x=20.5;x<CW;x+=60){cx.moveTo(x,0);cx.lineTo(x,H);} for(let y=46.5;y<H;y+=60){cx.moveTo(0,y);cx.lineTo(CW,y);} cx.stroke();
   cx.fillStyle="#fff"; DOTS.forEach(([x,y,r,a])=>{cx.globalAlpha=a;cx.beginPath();cx.arc(x*CW+sx*.15,y*H,r,0,TAU);cx.fill();});
   TW.forEach(([x,y,z,p,v])=>{ const k=still?.7:.5+.5*Math.sin(now*v+p), X=x*CW+sx*.15, Y=y*H+8, s=z*(.55+k*.6); cx.globalAlpha=.3+k*.7; cx.beginPath();cx.moveTo(X,Y-s);cx.quadraticCurveTo(X,Y,X+s,Y);cx.quadraticCurveTo(X,Y,X,Y+s);cx.quadraticCurveTo(X,Y,X-s,Y);cx.quadraticCurveTo(X,Y,X,Y-s);cx.fill(); }); cx.globalAlpha=1;
   const at=(x,y,k,p,fn)=>{cx.save();cx.translate(X0+x*sc+sx*p,Y0+y*sc+sy*p);cx.scale(sc*k,sc*k);fn();cx.restore();};
   if(!slim){                                              // the moon keeps to the open sky beside the circles
-    const m=clamp(H/766,.7,1.25)*74, mx=W-m*.98+sx*.2, my=H*.155+m*.2; cx.fillStyle="#FFF3A6";cx.beginPath();cx.arc(mx,my,m,-1.19,2.76);cx.arc(mx-m*.62,my-m*.52,m*1.03,1.86,-.36,true);cx.closePath();cx.fill();
-    [[46,152,38,"#FF9AD2",.78],[150,52,20,"#B9A6FF",.8]].forEach(([x,y,r,c,a])=>at(x,Math.max(y,(r+8-Y0)/sc),1,.3,()=>{cx.globalAlpha=a;cx.fillStyle=c;cx.beginPath();cx.arc(0,0,r,0,TAU);cx.fill();})); cx.globalAlpha=.7;cx.fillStyle="#7FF0EC";cx.beginPath();cx.arc(W-m*2.05,H*.29,m*.32,0,TAU);cx.fill();cx.globalAlpha=1;
+    const m=clamp(H/766,.7,1.25)*74, mx=m*.98+sx*.2, my=H*.155+m*.2; cx.fillStyle="#FFF3A6";cx.beginPath();cx.save();cx.translate(mx,my);cx.scale(-1,1);cx.arc(0,0,m,-1.19,2.76);cx.arc(-m*.62,-m*.52,m*1.03,1.86,-.36,true);cx.closePath();cx.fill();cx.restore();
+    [[W-m*.62,H*.2,.5,"#FF9AD2",.78],[W-m*1.75,H*.075,.26,"#B9A6FF",.8],[m*2.05,H*.29,.32,"#7FF0EC",.7]].forEach(([x,y,r,c,a])=>{cx.globalAlpha=a;cx.fillStyle=c;cx.beginPath();cx.arc(x+sx*.3,y,r*m,0,TAU);cx.fill();}); cx.globalAlpha=1;
   }
   CLOUDS.forEach(([x,y,k,c],i)=>at(x+(still?0:Math.sin(now*.05+i*1.7)*16),y,k,.25,()=>{cx.fillStyle=c;cx.fill(CLOUD);}));
-  const lay=k=>{ const l=SCENE[k]; if(!l.im) return; l.in=still?1:Math.min(1,l.in+.03); cx.globalAlpha=l.in; cx.drawImage(raster(l,sc),X0+l[0]*sc+sx*l[4],Y0+l[1]*sc+sy*l[4],l[2]*sc,l[3]*sc); cx.globalAlpha=1; };
+  const lay=k=>{ const l=SCENE[k]; if(!l.im) return; l.in=still?1:Math.min(1,l.in+.03); cx.globalAlpha=l.in; const x=X0+l[0]*sc+sx*l[4], y=Y0+l[1]*sc+sy*l[4], w=l[2]*sc; cx.drawImage(raster(l,sc),x,y,w,l[3]*sc); if(k!=="towers"){ if(x+w<CW) cx.drawImage(raster(l,sc),x+w-1,y,w,l[3]*sc); if(x>0) cx.drawImage(raster(l,sc),x-w+1,y,w,l[3]*sc); } cx.globalAlpha=1; };   // the view slides over for the side panel, so the street carries on behind it
   lay("far");
   { const t=still?.05:(now/90+.05)%1; at(-60+t*1600,34+(1-t)*30,1,.2,()=>{cx.fillStyle="#fff";cx.strokeStyle="#3A3590";cx.lineWidth=1.1;cx.lineJoin="round";cx.fill(PLANE);cx.stroke(PLANE);}); }
   lay("mid");
